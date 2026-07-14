@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | The Early Bird Bakery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Color Palette & Variables --- */
+        :root {
+            --peach-bg: #FFF5F0;         /* Warm background peach */
+            --peach-card: #FFFFFF;       /* Clean contrast white for item cards */
+            --peach-accent: #FFD3C0;     /* Soft secondary border/accent peach */
+            --text-dark: #3E2723;        /* Deep rich chocolate brown for text */
+            --text-muted: #795548;       /* Medium warm brown for subtitles */
+            --brand-primary: #E67E65;    /* Vibrant baked peach tone for primary buttons */
+            --brand-hover: #D36B52;      /* Darker primary shade for interactive feel */
+        }
+
+        /* --- Global Reset & Base Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--peach-bg);
+            color: var(--text-dark);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden; /* Prevents horizontal scroll when drawer is hidden */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- Header / Navigation --- */
+        header {
+            background-color: var(--peach-bg);
+            border-bottom: 1px solid var(--peach-accent);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--brand-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--brand-primary);
+        }
+
+        .cart-icon {
+            display: flex;
+            align-items: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        /* --- Shopping Cart Side Drawer --- */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 380px;
+            max-width: 100%;
+            height: 100vh;
+            background-color: #ECEAE6; /* Matches your layout screenshot background color */
+            box-shadow: -4px 0 24px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            padding: 40px 30px;
+        }
+
+        .cart-drawer.open {
+            transform: translateX(0);
+        }
+
+        .cart-drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .close-drawer-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .cart-empty-message {
+            margin: auto;
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding-top: 100px;
+        }
+
+        /* Dark overlay when cart is open */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .cart-overlay.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* --- Spacer Section --- */
+        .shop-header-spacer {
+            padding: 40px 0 10px 0;
+        }
+
+        /* --- Shop Section & Product Grid --- */
+        .shop-section {
+            padding-bottom: 80px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 32px;
+            margin-top: 24px;
+        }
+
+        .product-card {
+            background-color: var(--peach-card);
+            border-radius: 16px;
+            border: 1px solid var(--peach-accent);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(62, 39, 35, 0.06);
+        }
+
+        .image-container {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background-color: var(--peach-bg);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .image-container img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .product-description {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .order-btn {
+            background-color: var(--brand-primary);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .order-btn:hover {
+            background-color: var(--brand-hover);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--peach-bg);
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <a href="index.html" class="logo-area">
+                <div class="logo-icon">🕊️</div>
+                <span class="brand-name">The Early Bird Bakery</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="#" class="active">Shop</a>
+                <button class="cart-icon" id="cart-toggle-btn" aria-label="Shopping Cart">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer-header">
+            <h2>Your Basket</h2>
+            <button class="close-drawer-btn" id="cart-close-btn" aria-label="Close Cart">&times;</button>
+        </div>
+        <div class="cart-empty-message">
+            No products in the basket.
+        </div>
+    </div>
+
+    <div class="container shop-header-spacer"></div>
+
+    <main class="container shop-section">
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="cheesepastry.jpg" alt="Savory baked cheese danish puff pastry">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Cheese Pastry</h3>
+                    <p class="product-description">Crisp layered puff pastry loaded with a rich, savory melted cheese filling.</p>
+                    <div class="product-meta">
+                        <span class="product-price">£2.30</span>
+                        <a href="https://theogbakery.lemonsqueezy.com/checkout/buy/7fccfb29-8c2c-4b6b-a42c-045cf65fc53d?test=1" target="_blank" class="order-btn">Add to Order +</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=80&w=600" alt="Flaky golden plain butter croissant">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Plain Croissant</h3>
+                    <p class="product-description">Traditional, all-butter French pastry laminate. Light, airy, and beautifully flaky.</p>
+                    <div class="product-meta">
+                        <span class="product-price">£1.75</span>
+                        <a href="https://theogbakery.lemonsqueezy.com/checkout/buy/b987ea52-ce0d-4443-be2a-01a95b8aaada?test=1" target="_blank" class="order-btn">Add to Order +</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&q=80&w=600" alt="Artisanal Sourdough Bread Loaf">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Sourdough Bread</h3>
+                    <p class="product-description">Naturally leavened wild sourdough loaf featuring a thick, crackly crust and tender interior crumb.</p>
+                    <div class="product-meta">
+                        <span class="product-price">£3.00</span>
+                        <a href="https://theogbakery.lemonsqueezy.com/checkout/buy/b55da761-3622-468c-8b8e-2880a638a4bb?test=1" target="_blank" class="order-btn">Add to Order +</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=600" alt="Tiger Bread Loaf">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Tiger Bread</h3>
+                    <p class="product-description">Classic white crumb crust painted with sesame oil paste paste before bake to form an iconic mottled crisp exterior.</p>
+                    <div class="product-meta">
+                        <span class="product-price">£3.00</span>
+                        <a href="https://theogbakery.lemonsqueezy.com/checkout/buy/7fccfb29-8c2c-4b6b-a42c-045cf65fc53d?test=1" target="_blank" class="order-btn">Add to Order +</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 The Early Bird Bakery. All Rights Reserved. Built for presentation purposes.</p>
+        </div>
+    </footer>
+
+    <script>
+        const cartToggleBtn = document.getElementById('cart-toggle-btn');
+        const cartCloseBtn = document.getElementById('cart-close-btn');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartOverlay = document.getElementById('cart-overlay');
+
+        // Open Cart
+        cartToggleBtn.addEventListener('click', () => {
+            cartDrawer.classList.add('open');
+            cartOverlay.classList.add('visible');
+        });
+
+        // Close Cart via Close Button
+        cartCloseBtn.addEventListener('click', () => {
+            cartDrawer.classList.remove('open');
+            cartOverlay.classList.remove('visible');
+        });
+
+        // Close Cart by Clicking Outside on the Tinted Overlay
+        cartOverlay.addEventListener('click', () => {
+            cartDrawer.classList.remove('open');
+            cartOverlay.classList.remove('visible');
+        });
+    </script>
+
+</body>
+</html>

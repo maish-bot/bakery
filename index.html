@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   
+
+    <title>The Bakery | Artisan Bakery Birmingham</title>
+
+    <meta name="description" content="Freshly baked artisan pastries, custom celebration cakes, and seasonal brunch served daily in Kings Heath, Birmingham. Order online or visit our cafe today.">
+
+    <meta name="robots" content="index, follow">
+
+   
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+   
+
+    <script defer>
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const trigger = document.getElementById('cartTrigger');
+
+            const overlay = document.getElementById('cartOverlay');
+
+            const drawer = document.getElementById('cartDrawer');
+
+            const closeBtn = document.getElementById('cartCloseBtn');
+
+
+
+            function openCart() {
+
+                drawer.classList.add('is-active');
+
+                overlay.classList.add('is-active');
+
+                document.body.classList.add('cart-open');
+
+            }
+
+
+
+            function closeCart() {
+
+                drawer.classList.remove('is-active');
+
+                overlay.classList.remove('is-active');
+
+                document.body.classList.remove('cart-open');
+
+            }
+
+
+
+            trigger.addEventListener('click', openCart);
+
+            closeBtn.addEventListener('click', closeCart);
+
+            overlay.addEventListener('click', closeCart);
+
+        });
+
+    </script>
+
+
+
+    <style>
+
+        /* ==========================================
+
+           1. PERFORMANCE VARIABLES & ROOT STYLES
+
+           ========================================== */
+
+        :root {
+
+            --bg-cream: #F9F6F0;
+
+            --text-charcoal: #2C2C2C;
+
+            --accent-peach: #FFB7A1;
+
+            --accent-peach-hover: #E2A28F;
+
+            --white: #FFFFFF;
+
+        }
+
+
+
+        * {
+
+            box-sizing: border-box;
+
+            margin: 0;
+
+            padding: 0;
+
+        }
+
+
+
+        body {
+
+            font-family: 'Open Sans', sans-serif;
+
+            background-color: var(--bg-cream);
+
+            color: var(--text-charcoal);
+
+            overflow-x: hidden;
+
+            -webkit-font-smoothing: antialiased;
+
+        }
+
+
+
+        body.cart-open {
+
+            overflow: hidden;
+
+        }
+
+
+
+        h1, h2, h3 {
+
+            font-family: 'Montserrat', sans-serif;
+
+            letter-spacing: 2px;
+
+            font-weight: 600;
+
+        }
+
+
+
+        img {
+
+            max-width: 100%;
+
+            height: auto;
+
+            display: block;
+
+        }
+
+
+
+        /* ==========================================
+
+           2. RESPONSIVE STICKY NAV BAR
+
+           ========================================== */
+
+        header {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            background-color: var(--bg-cream);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 15px 5%;
+
+            z-index: 1000;
+
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+
+        }
+
+
+
+        .logo {
+
+            font-size: 18px;
+
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            text-decoration: none;
+
+            color: var(--text-charcoal);
+
+        }
+
+
+
+        .nav-container {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+        }
+
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 25px;
+
+            align-items: center;
+
+        }
+
+
+
+        .nav-links a {
+
+            text-decoration: none;
+
+            color: var(--text-charcoal);
+
+            font-size: 13px;
+
+            text-transform: uppercase;
+
+            font-weight: 600;
+
+            transition: color 0.2s ease;
+
+        }
+
+
+
+        .nav-links a:hover {
+
+            color: var(--accent-peach);
+
+        }
+
+
+
+        /* BASKET CONTROLS */
+
+        .cart-trigger {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            background: none;
+
+            border: none;
+
+            font-family: 'Montserrat', sans-serif;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            color: var(--text-charcoal);
+
+            cursor: pointer;
+
+            padding: 5px 10px;
+
+            transition: color 0.2s ease;
+
+        }
+
+
+
+        .cart-trigger:hover {
+
+            color: var(--accent-peach);
+
+        }
+
+
+
+        .cart-icon-wrapper {
+
+            position: relative;
+
+            display: inline-block;
+
+        }
+
+
+
+        .cart-trigger svg {
+
+            width: 20px;
+
+            height: 20px;
+
+            fill: currentColor;
+
+        }
+
+
+
+        .cart-badge {
+
+            position: absolute;
+
+            top: -6px;
+
+            right: -8px;
+
+            background-color: #D9534F;
+
+            color: var(--white);
+
+            font-size: 10px;
+
+            font-family: Arial, sans-serif;
+
+            font-weight: bold;
+
+            border-radius: 50%;
+
+            width: 16px;
+
+            height: 16px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+        }
+
+
+
+        .btn-peach {
+
+            background-color: var(--accent-peach);
+
+            color: var(--text-charcoal) !important;
+
+            padding: 12px 24px;
+
+            display: inline-block;
+
+            text-transform: uppercase;
+
+            font-size: 12px;
+
+            letter-spacing: 1px;
+
+            font-weight: 600;
+
+            text-decoration: none;
+
+            border-radius: 4px;
+
+            transition: transform 0.2s ease, background-color 0.2s ease;
+
+        }
+
+
+
+        .btn-peach:hover {
+
+            background-color: var(--accent-peach-hover);
+
+            transform: translateY(-2px);
+
+        }
+
+
+
+        /* ==========================================
+
+           3. SIDE CART SLIDE-OUT DRAWER
+
+           ========================================== */
+
+        .cart-overlay {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background-color: rgba(0, 0, 0, 0.4);
+
+            z-index: 2000;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+
+        }
+
+
+
+        .cart-drawer {
+
+            position: fixed;
+
+            top: 0;
+
+            right: -400px;
+
+            width: 400px;
+
+            max-width: 100%;
+
+            height: 100%;
+
+            background-color: var(--white);
+
+            z-index: 2001;
+
+            box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+
+            display: flex;
+
+            flex-direction: column;
+
+            transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+        }
+
+
+
+        .cart-overlay.is-active {
+
+            opacity: 1;
+
+            visibility: visible;
+
+        }
+
+
+
+        .cart-drawer.is-active {
+
+            right: 0;
+
+        }
+
+
+
+        .cart-drawer-header {
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            padding: 24px;
+
+        }
+
+
+
+        .cart-close-btn {
+
+            background: none;
+
+            border: none;
+
+            cursor: pointer;
+
+            padding: 5px;
+
+            color: #000000;
+
+        }
+
+
+
+        .cart-close-btn svg {
+
+            width: 24px;
+
+            height: 24px;
+
+            fill: currentColor;
+
+        }
+
+
+
+        .cart-drawer-content {
+
+            flex: 1;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 0 40px 80px 40px;
+
+            text-align: center;
+
+        }
+
+
+
+        .cart-empty-text {
+
+            font-family: 'Open Sans', sans-serif;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            color: var(--text-charcoal);
+
+        }
+
+
+
+        /* ==========================================
+
+           4. HERO BANNER
+
+           ========================================== */
+
+        .hero {
+
+            margin-top: 65px;
+
+            height: 65vh;
+
+            background: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)),
+
+                        url('https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1200&auto=format&fit=cover') no-repeat center center/cover;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 0 20px;
+
+        }
+
+
+
+        .hero-badge {
+
+            background-color: rgba(249, 246, 240, 0.95);
+
+            padding: 30px 40px;
+
+            text-align: center;
+
+            max-width: 500px;
+
+            width: 100%;
+
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+
+        }
+
+
+
+        .hero-badge h1 {
+
+            font-size: 22px;
+
+            margin-bottom: 20px;
+
+            line-height: 1.4;
+
+        }
+
+
+
+        /* ==========================================
+
+           5. WELCOME CONTENT
+
+           ========================================== */
+
+        .welcome {
+
+            text-align: center;
+
+            padding: 80px 10%;
+
+            max-width: 900px;
+
+            margin: 0 auto;
+
+        }
+
+
+
+        .welcome h2 {
+
+            font-size: 26px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 20px;
+
+        }
+
+
+
+        .welcome p {
+
+            font-size: 15px;
+
+            line-height: 1.8;
+
+            color: #555555;
+
+        }
+
+
+
+        /* ==========================================
+
+           6. RESPONSIVE GALLERY HOVER GRID
+
+           ========================================== */
+
+        .image-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+            gap: 20px;
+
+            padding: 0 5% 80px 5%;
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+        }
+
+
+
+        .grid-item {
+
+            overflow: hidden;
+
+            height: 360px;
+
+            border-radius: 4px;
+
+            background-color: #eaeaea;
+
+        }
+
+
+
+        .grid-item img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            opacity: 0.88;
+
+            filter: brightness(0.95);
+
+            transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease, filter 0.3s ease;
+
+        }
+
+
+
+        @media (hover: hover) {
+
+            .grid-item:hover img {
+
+                transform: scale(1.05);
+
+                opacity: 1;
+
+                filter: brightness(1.08);
+
+            }
+
+        }
+
+
+
+        /* ==========================================
+
+           7. MODERN BEAUTIFUL FOOTER STYLES (ALIGNED WITH ABOUT PAGE)
+
+           ========================================== */
+
+        footer {
+
+            background-color: #222222; /* Darker charcoal background */
+
+            color: #EAEAEA;
+
+            padding: 60px 5% 30px 5%;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+        }
+
+
+
+        .footer-top {
+
+            text-align: center;
+
+            max-width: 800px;
+
+            margin: 0 auto 40px auto;
+
+        }
+
+
+
+        .footer-address {
+
+            font-family: 'Montserrat', sans-serif;
+
+            font-size: 16px;
+
+            font-weight: 600;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 20px;
+
+            color: var(--white);
+
+        }
+
+
+
+        .footer-top p:nth-child(2) {
+
+            font-family: 'Montserrat', sans-serif;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            font-size: 13px;
+
+            color: var(--accent-peach);
+
+            font-weight: 600;
+
+            margin-bottom: 10px;
+
+        }
+
+
+
+        .opening-times {
+
+            font-size: 14px;
+
+            color: #CCCCCC;
+
+        }
+
+
+
+        .brunch-sub {
+
+            margin-top: 15px;
+
+            font-style: italic;
+
+            color: #AAAAAA;
+
+        }
+
+
+
+        .footer-divider {
+
+            border: 0;
+
+            height: 1px;
+
+            background: rgba(255, 255, 255, 0.1);
+
+            max-width: 1400px;
+
+            margin: 0 auto 30px auto;
+
+        }
+
+
+
+        .footer-bottom {
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            gap: 25px;
+
+            text-align: center;
+
+        }
+
+
+
+        .social-icons {
+
+            display: flex;
+
+            gap: 20px;
+
+        }
+
+
+
+        .social-icons a {
+
+            color: var(--white);
+
+            transition: color 0.3s ease, transform 0.2s ease;
+
+            display: inline-block;
+
+        }
+
+
+
+        .social-icons a:hover {
+
+            color: var(--accent-peach);
+
+            transform: translateY(-2px);
+
+        }
+
+
+
+        .social-icons svg {
+
+            width: 24px;
+
+            height: 24px;
+
+            fill: currentColor;
+
+        }
+
+
+
+        .copyright {
+
+            font-size: 12px;
+
+            color: #999999;
+
+        }
+
+
+
+        .footer-links {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 25px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+
+        .footer-links a {
+
+            color: #888888;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            transition: color 0.2s ease;
+
+        }
+
+
+
+        .footer-links a:hover {
+
+            color: var(--white);
+
+        }
+
+
+
+        .newsletter-register {
+
+            margin-top: 5px;
+
+        }
+
+
+
+        .newsletter-register a {
+
+            color: var(--accent-peach);
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            border-bottom: 1px dashed;
+
+            border-color: var(--accent-peach);
+
+            padding-bottom: 2px;
+
+            transition: color 0.2s ease, border-color 0.2s ease;
+
+        }
+
+
+
+        .newsletter-register a:hover {
+
+            color: var(--white);
+
+            border-color: var(--white);
+
+        }
+
+
+
+        /* Mobile Adjustments */
+
+        @media (max-width: 900px) {
+
+            .nav-links a:not(.btn-peach) {
+
+                display: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <header>
+
+        <a href="#" class="logo">The Bakery</a>
+
+        <div class="nav-container">
+
+            <nav class="nav-links" aria-label="Main Navigation">
+
+                <a href="about.html">About</a>
+
+                <a href="index.html">Home</a>
+
+                <a href="shop.html">Shop</a>
+
+                <a href="contact.html">Contact</a>
+
+                <a href="#" class="btn-peach">Order Now</a>
+
+            </nav>
+
+           
+
+            <button class="cart-trigger" id="cartTrigger" aria-label="Open Cart">
+
+                <span>£0.00</span>
+
+                <div class="cart-icon-wrapper">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+
+                    </svg>
+
+                    <span class="cart-badge">0</span>
+
+                </div>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <div class="cart-drawer" id="cartDrawer">
+
+        <div class="cart-drawer-header">
+
+            <button class="cart-close-btn" id="cartCloseBtn" aria-label="Close Cart">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/>
+
+                </svg>
+
+            </button>
+
+        </div>
+
+        <div class="cart-drawer-content">
+
+            <p class="cart-empty-text">No products in the basket.</p>
+
+        </div>
+
+    </div>
+
+
+
+    <main>
+
+        <section class="hero" aria-label="Hero Promotion">
+
+            <div class="hero-badge">
+
+                <h1>PASTRY PRE-ORDERS</h1>
+
+                <a href="#" class="btn-peach">Check it out</a>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="welcome">
+
+            <h2>Welcome to The Bakery</h2>
+
+            <p>We are a coffee shop and bakery on the historic Kings Heath High Street in Birmingham, bringing over fifteen years of industry experience to offer delicious and creative bakes and brunch options. Our pastries, cakes and savouries are baked daily in-house using the finest locally sourced ingredients.</p>
+
+        </section>
+
+
+
+        <section class="image-grid" aria-label="Bakery Gallery">
+
+            <div class="grid-item">
+
+                <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=600&auto=format&fit=cover" alt="Artisan puff pastries fresh from the oven" loading="lazy">
+
+            </div>
+
+            <div class="grid-item">
+
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=600&auto=format&fit=cover" alt="Interior views of our rustic bakery counter layout" loading="lazy">
+
+            </div>
+
+            <div class="grid-item">
+
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=600&auto=format&fit=cover" alt="Barista preparing freshly brewed specialty hot coffee" loading="lazy">
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <footer>
+
+        <div class="footer-top">
+
+            <p class="footer-address">28 High Street, Kings Heath, Birmingham B14 7JT</p>
+
+            <p>Opening Times</p>
+
+            <p class="opening-times">Mon – Fri: 7:30 - 4</p>
+
+            <p class="opening-times">Sat – Sun: 9 - 4</p>
+
+            <p class="brunch-sub">Brunch served from 9 – 2:45 every day</p>
+
+        </div>
+
+
+
+        <hr class="footer-divider">
+
+
+
+        <div class="footer-bottom">
+
+            <div class="social-icons">
+
+            <a href="#" target="_blank" aria-label="Visit our Facebook page">
+
+                <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.8z"/></svg>
+
+                </a>
+
+                <a href="#" target="_blank" aria-label="Visit our Instagram profile">
+
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204 0.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+
+            </a>
+
+        </div>
+
+
+
+        <p class="copyright">Copyright 2026 The Bakery. Designed by MaiWebStudio MWS.</p>
+
+
+
+        <div class="footer-links">
+
+            <a href="#">Privacy Policy</a>
+
+            <a href="#">Terms and Conditions</a>
+
+            <a href="#">Delivery Terms</a>
+
+            <a href="#">Careers</a>
+
+            <a href="#">FAQs</a>
+
+        </div>
+
+
+
+        <div class="newsletter-register">
+
+            <a href="#">Register for our Newsletter</a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+</body>
+</html>
